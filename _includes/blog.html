@@ -1,0 +1,14 @@
+<section class="wrap section-inner blog" id="blog" aria-labelledby="blog-heading">
+  <h2 id="blog-heading">Blog</h2>
+  <ol class="notes">
+    {% for note in site.posts %}
+    <li>
+      <time datetime="{{ note.date | date: '%Y-%m-%d' }}">{{ note.date | date: "%b %-d, %Y" }}</time>
+      <div>
+        <h3><a href="{{ note.url | relative_url | escape }}">{{ note.title | escape }}</a></h3>
+        {% if note.summary %}<p>{{ note.summary | escape }}</p>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>

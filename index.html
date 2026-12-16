@@ -20,6 +20,7 @@ layout: none
       <div class="navlinks">
         <a href="#research">Research</a>
         <a href="#publications">Papers</a>
+        {% if site.posts.size > 0 %}<a href="#blog">Blog</a>{% endif %}
         <a href="#service">Service</a>
         <a href="#personal">Personal</a>
         <a href="#contact">Contact</a>
@@ -30,6 +31,7 @@ layout: none
     {% include profile.html %}
     {% include research.html %}
     {% include papers.html %}
+    {% if site.posts.size > 0 %}{% include blog.html %}{% endif %}
     <section class="band" id="service" aria-labelledby="service-heading">
       <div class="wrap section-inner service">
         <h2 id="service-heading">Service</h2>

@@ -82,6 +82,25 @@ h3 { font-size: 1.14rem; line-height: 1.45; letter-spacing: -.023em; }
 .resources,.profile-links { flex-wrap: wrap; gap: 17px; }
 .resources { margin-top: 8px; }
 .resources a { font-size: .86rem; text-decoration: underline; }
+.blog { border-top: 1px solid var(--rule); }
+.notes { list-style: none; margin: 22px 0 0; padding: 0; }
+.notes li { display: grid; grid-template-columns: 7rem 1fr; gap: 20px; }
+.notes li + li { border-top: 1px solid var(--rule); margin-top: 18px; padding-top: 18px; }
+.notes time, .note time { color: var(--amber); font-size: .91rem; font-weight: 600; }
+.notes h3, .note { overflow-wrap: anywhere; }
+.notes h3 a:not(:hover) { text-decoration: none; }
+.notes p { color: var(--body); margin-top: 4px; max-width: 80ch; }
+.note { max-width: 740px; }
+.note h1 { font-size: clamp(2rem, 4vw, 2.85rem); line-height: 1.15; letter-spacing: -.035em; }
+.note-body { margin-top: 30px; border-top: 1px solid var(--rule); padding-top: 12px; font-size: 1.08rem; line-height: 1.75; }
+.note-body p, .note-body li + li { margin-top: .8em; }
+.note-body h2, .note-body h3 { margin-top: 1.6em; scroll-margin-top: 90px; }
+.note-body h2 { font-size: 1.55rem; letter-spacing: -.025em; }
+.note-body pre, .note-body table, .note-body mjx-container[display="true"] { display: block; overflow-x: auto; }
+.note-body pre { padding: 16px; background: var(--band); font-size: .9rem; }
+.note-body img { max-width: 100%; height: auto; }
+.note-body th, .note-body td { padding: 5px 12px; border-bottom: 1px solid var(--rule); text-align: left; }
+.note-body blockquote { margin-inline: 0; padding-left: 1em; border-left: 3px solid var(--teal); color: var(--body); }
 .service h3 { margin-top: 20px; }
 .service ul { margin: 10px 0 0; padding: 0; list-style: none; color: var(--body); }
 .service li + li { margin-top: 4px; }
@@ -114,12 +133,12 @@ footer { padding-block: 24px; color: var(--body); font-size: .88rem; }
   .portrait img { aspect-ratio: 1.5; }
   .research-grid { grid-template-columns: 1fr; }
   .section-head { flex-wrap: wrap; gap: 9px 15px; }
-  .paper { grid-template-columns: 1fr; gap: 7px; }
+  .paper, .notes li { grid-template-columns: 1fr; gap: 7px; }
   .venue { flex-direction: row; align-items: baseline; gap: 10px; }
   h2 { font-size: 1.75rem; }
   .contact-grid { grid-template-columns: 1fr; gap: 16px; }
 }
-@media (max-width: 440px) {
+@media (max-width: 520px) {
   .topbar { flex-wrap: wrap; justify-content: flex-start; padding-block: 8px; gap: 2px 12px; }
   .navlinks { flex-wrap: wrap; gap: 0 10px; }
 }

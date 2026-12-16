@@ -1,0 +1,30 @@
+{% assign profile = site.data.profile %}
+<!doctype html>
+<html lang="{{ page.lang | default: 'en' | escape }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if page.summary %}<meta name="description" content="{{ page.summary | escape }}">{% endif %}
+  <title>{{ page.title | escape }} · {{ profile.name | escape }}</title>
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <nav class="wrap topbar" aria-label="Main navigation">
+      <a class="brand" href="{{ '/' | relative_url }}"><span class="monogram" aria-hidden="true">{{ profile.initials | escape }}</span>{{ profile.name | escape }}</a>
+      <a class="text-link" href="{{ '/' | relative_url }}#blog">← Blog</a>
+    </nav>
+  </header>
+  <main class="wrap section-inner note" id="main">
+    <article>
+      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      <h1>{{ page.title | escape }}</h1>
+      {% if page.pdf %}<a class="text-link" href="{{ page.pdf | relative_url | escape }}">Download PDF</a>{% endif %}
+      <div class="note-body">{{ content }}</div>
+    </article>
+  </main>
+  <footer class="wrap"><a href="{{ '/' | relative_url }}#blog">← Blog</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
